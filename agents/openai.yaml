@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orca · Claude Code 模型接入"
+  short_description: "在 Orca 原生聊天中配置第三方模型、分开工作区并检查路由与更新"
+  default_prompt: "请用 $orca-claude-router 检查我的 Orca 环境，保留官方 Claude 登录，并为第三方模型配置独立的原生聊天工作区。"
