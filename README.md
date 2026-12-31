@@ -4,9 +4,11 @@
 
 [第一次安装](#安装-skill) · [填了 Key 却找不到 Kimi](#让模型出现在聊天菜单) · [日常切换](#日常切换) · [添加更多模型](#添加更多模型) · [常见问题](#常见问题)
 
-![在 Orca 左边选 Kimi-Claude-Code 工作区，点输入框下方的模型名，搜索 Kimi 并点选模型](docs/images/switch-model.png)
+![左图点聊天框下方的模型名并搜索，右图在带 Claude 图标的三行中选择 Kimi](docs/images/switch-model.png)
 
-*六张图都是操作示意图。模型名、数量和「Kimi 专区」标签仅作示例，以你的插件和套餐为准。*
+**配置好以后这样切换**　进入 Kimi 工作区，① 点聊天框下方的模型名 → ② 搜索 `Kimi` → ③ 选带橙色 Claude 图标的模型。右图第一行的「Kimi · 需要安装」是独立智能体，接入 Claude 聊天时可以跳过。
+
+*以下均为 Mac 上的 Orca 实机截图。红框标出操作位置，深色块遮住个人信息和配置。界面和可选模型会随版本、地区和套餐变化。*
 
 **先选工作区，再选模型。** 工作区就是从 Orca 左侧打开的项目文件夹。同一台 Mac 上，不同项目可能显示同一份模型菜单。点模型名不会帮你换账号。
 
@@ -15,17 +17,19 @@
 
 ## 安装 Skill
 
-**第一步，在 Codex 里安装 Skill。** 先确认 Mac 上的 [Orca](https://orca.dev/) 能新建 Claude 聊天。然后打开本机的 [Codex](https://openai.com/codex/)，点下方文字框右上角的复制按钮，把整段发给它。后面的文字框也用同样的方法。只有 Claude Code 的读者可以展开本节末尾的安装说明。
+**第一步，把 Skill 装到本机的 Codex。** 先确认 [Orca](https://orca.dev/) 能打开 Claude 聊天。已经在用 [Codex](https://openai.com/codex/) 桌面应用的话，直接复制下面的指令发给它。只用 Claude Code 可以展开本节末尾的说明。
 
-![从 GitHub 复制完整安装指令，粘贴到 Codex 聊天框发送，安装后在新对话中调用 Skill](docs/images/install-skill.png)
+**想在 Orca 里完成安装？** 打开一个本机工作区，① 点标签页旁的 `+` → ② 点 **Codex** 行最右边的 `›` → ③ 粘贴下方整段文字 → ④ 点 **启动聊天**。已经打开 Codex 聊天的用户直接在输入框发送即可。
+
+![Orca 新标签页菜单实拍，依次点加号、Codex 行右箭头，粘贴安装指令，再点启动聊天](docs/images/install-skill.png)
+
+点文字框右上角的复制按钮，后面的指令也可以这样复制。
 
 ```text
 请用 $skill-installer 安装这个 GitHub 仓库根目录的 Skill。
 https://github.com/xiaopu-ai/orca-claude-router
-安装参数用
---repo xiaopu-ai/orca-claude-router --path . --name orca-claude-router
-如果已经装过，请保留原件。确认能读到 SKILL.md，并检查 Python 3.9 或更高版本。
-这一步先不要修改 Orca。
+参数用 --repo xiaopu-ai/orca-claude-router --path . --name orca-claude-router
+已有同名 Skill 请保留。确认能读到 SKILL.md 并检查 Python 3.9+。先不要修改 Orca。
 ```
 
 **怎么知道装好了？** 在 Codex 新开对话，直接发送下面这段。助手能找到 Skill 并报告检查结果就可以继续。没识别到时，退出并重新打开 Codex 再试。
@@ -48,6 +52,8 @@ https://github.com/xiaopu-ai/orca-claude-router
 确认 SKILL.md 直接在这个文件夹里。已有同名目录就先保留，不要覆盖。
 ```
 
+![Orca 的 Claude 聊天输入区实拍，红框内为 Claude Code 专用的安装要求和发送按钮](docs/images/claude-install.png)
+
 新开对话输入 `/skills` 检查，找不到时试试 `/reload-skills`。后面的指令在 Claude Code 中用 `/orca-claude-router` 开头，接上具体要求。
 
 **手动下载**也可以。在本页上方点绿色 **Code → Download ZIP**，解压后把含有 `SKILL.md` 的整层文件夹改名为 `orca-claude-router`。在访达按 ⇧⌘G 前往下列目录之一，把文件夹放进去。缺少目录时先在上一级新建。
@@ -61,15 +67,31 @@ https://github.com/xiaopu-ai/orca-claude-router
 
 ## 安装 Orca 插件
 
-**第二步，回到 Orca。** Skill 负责指导配置，**LLM Router** 插件负责把消息送到所选的模型服务商。已经装过插件就从第 2 项开始。
+**第二步，安装 LLM Router 并检查两个开关。** Skill 帮你配置 Orca，插件负责把消息发给你选的服务商。已安装的用户可以直接[检查开关](#检查开关)。
 
-1. 打开 [LLM Router for Orca 插件页](https://orca.dev/plugins/addisflava/orca-llm-router)，核对作者 **addisflava**。这是未经人工审核、拥有完整权限的社区插件，可以读写文件、联网和运行程序。确认信任后，点 **Open in Orca → Install**。
-2. 在 Orca 右侧栏点闪电图标 **Orca LLM Router**。顶部应显示绿色 **Running**（运行中）。若显示 **Stopped**，点播放按钮 **Start gateway**。
-3. 打开 **Agents**（智能体），找到 **Claude**。如果你之前有意让插件管理所有项目，先让助手说明关闭的影响。首次配置时，先确认下方的 **Write global config**（写入全局配置）已关，再关上方 **Claude** 开关。已经关闭的开关不用动。
+### 找到插件
 
-![左图为打开插件的入口。右图为正确状态，顶部 Running，Claude 这一行的两个开关均关闭](docs/images/plugin-switches.png)
+① 点 Orca 最左侧的 **插件** 图标 → ② 搜索 `LLM Router for Orca` → ③ 点开作者为 **addisflava** 的结果。
 
-**对照右图检查**，顶部保持绿色，Claude 旁的两个开关保持灰色。如果发现其他智能体也被接管，先核对原有设置。
+<img src="docs/images/plugin-search.png" width="721" alt="Orca 插件目录实拍，左侧插件图标、搜索框和 LLM Router for Orca 搜索结果均有红框">
+
+这是未经人工审核、拥有完整权限的社区插件，可以读写文件、联网和运行程序。确认信任后再点 **安装**。搜不到时可从 [Orca 插件页](https://orca.dev/plugins/addisflava/orca-llm-router) 点 **Open in Orca → Install**。
+
+图中这台 Mac 已安装插件，所以显示的是开关。点开详情看到绿色 **运行中** 就可以继续。
+
+![插件详情中核对 LLM Router for Orca 名称、作者和绿色运行中状态](docs/images/plugin-running.png)
+
+### 检查开关
+
+1. 回到 Orca 工作区，点窗口右上角的 **切换右侧边栏**。已经展开就跳过。
+2. 点右栏顶部的 **闪电图标**，确认 **Running** 旁边是绿点。若显示 **Stopped**，点播放按钮 **Start gateway**。
+3. 点 **Agents**（智能体）。
+4. 没看到 Claude 时，展开 **Other Orca agents**。这台 Mac 的 Claude 就在这里。
+5. 找到 **Claude** 这一行。先确认下面的 **Write global config**（写入全局配置）关闭，再关上面的 Claude 开关。两项都灰着就不用动。
+
+<img src="docs/images/plugin-switches.png" width="600" alt="实拍右栏入口、闪电、Agents、Other Orca agents 和 Claude 行。网关仍在运行，两个 Claude 开关为关闭状态">
+
+只检查 Claude 这一行。其他智能体的开关保持原样。若你之前有意让插件管理所有项目，先让助手说明关闭的影响。
 
 ## 添加 Kimi
 
@@ -82,11 +104,19 @@ https://github.com/xiaopu-ai/orca-claude-router
 
 有 Kimi 会员时，先到控制台确认套餐包含 Kimi Code 额度。两种密钥和计费方式分开，详见 [Kimi 官方说明](https://www.kimi.com/code/docs/kimi-code/faq.html)。图中用的是第一行。使用第二行时，请把指令里的「国内 Kimi Code 会员」换成「国内 Kimi 开放平台按量付费」。
 
-![添加服务商时，选 From preset，搜索 kimi-code-plan-cn，自己填写 API key，点击右上角 Add](docs/images/add-provider.png)
+### 新增服务商
 
-1. 在插件点 **Providers**（服务商）。如果已经有同一套餐的 Kimi 卡片，跳到第 3 项。
-2. 点 **Add provider**（添加服务商）→ **From preset**（从预设选择），搜索上表中对应的名字（会员选 `kimi-code-plan-cn`）。选中预设后，把密钥只粘贴到插件的 **API key** 栏，点右上角 **Add**（添加）。不要把密钥发给助手或贴到 GitHub。
-3. 回到 **Providers**，点 Kimi 卡片上的模型数量，确认想用的模型已勾选。没有改动时点 **Back**（返回）。显示 **no models** 或缺少目标时，[按这张图补选](#添加更多模型)，再继续第四步。
+在插件里点 ① **Providers**（服务商）。如果已经有同一套餐的 Kimi 卡片，直接[检查已勾选的模型](#选择模型)。第一次添加才需要点 ② **Add provider**。
+
+<img src="docs/images/add-provider.png" width="600" alt="LLM Router 实拍，先点 Providers 再点 Add provider">
+
+1. 选 **From preset**（使用现成配置）。
+2. 国内会员在搜索框输入 `kimi`。用国内开放平台的读者请改搜并选中 `moonshotai-cn`，跳到第 4 项。
+3. 国内会员点 **Kimi For Coding (kimi.com)**，核对下方小字 `kimi-code-plan-cn`。图里这行已变灰并标有 **added**，表示已经添加过，点 **Back** 返回即可。
+4. 第一次添加时，将自己的密钥只粘贴到 **API key** 栏。不要发给助手或贴到 GitHub。
+5. 点右上角 **Add**（添加）。[另一个服务商的首次添加界面](#想第一次接入-deepseek-或小米-mimo)也可以对照着看。
+
+<img src="docs/images/kimi-preset.png" width="600" alt="搜索 kimi 的实拍结果，国内会员选 kimi.com 这一行。已添加的套餐会有 added 标记，密钥框已遮挡">
 
 <details>
 <summary>添加页这三个英文选项有什么区别？</summary>
@@ -97,11 +127,29 @@ https://github.com/xiaopu-ai/orca-claude-router
 | **Custom provider** | 找不到匹配的预设时用。按服务商文档填写接口地址、协议和模型编号，详见[手动配置表](references/plugin.md)。 |
 | **Web chat** | 使用网页登录会话。本教程用 API Key，跳过这项，不需要提供 Cookie。 |
 
+如果选 **Custom provider**，先选 **Blank**，填服务商名称，在 **Endpoint** 填官方接口地址并选对协议，在 **Models** 填模型编号。图中浅灰色内容是输入提示，请按自己套餐的文档填写。继续向下滚动，在 **Keys** 里填写本套餐的密钥，最后点右上角 **Add**。
+
+<img src="docs/images/custom.png" width="600" alt="自定义服务商实拍，标出 Blank 模板、接口地址、协议和模型列表">
+
 </details>
+
+### 选择模型
+
+① 回到 **Providers** → ② 点 Kimi 卡片上的**模型数量**。这台 Mac 显示 `3 models`，也可能显示 `1 model` 或 `no models`。
+
+<img src="docs/images/model-count.png" width="600" alt="已添加的 Kimi 卡片，点红框内的 3 models 查看勾选列表">
+
+① 按名称搜索 → ② 勾选套餐支持的型号，保留已有勾选 → ③ 点 **Apply**（应用）。看到 **will be removed** 时先检查是否误取消了旧型号。
+
+<img src="docs/images/more-models.png" width="600" alt="Kimi 模型清单实拍，五个候选模型中已有三个打勾。上方可搜索，右上角是 Apply">
+
+图里已经选了三个型号，未做改动，所以 **Apply** 是灰色的。此时点左上角 **Back** 返回。能看到某个型号不代表套餐一定包含它。
+
+第一次设置请继续第四步。已经有工作区，只是增加型号时，直接[把新模型同步到菜单](#添加更多模型)。
 
 ## 让模型出现在聊天菜单
 
-**第四步，回到 Codex。** 插件不会自动把模型加进 Orca 的聊天菜单。确认[已安装 Skill](#安装-skill)、插件显示 **Running**、Kimi 卡片有模型，再发送下面这段。已有专用工作区的用户，直接用[补充模型的指令](#添加更多模型)。
+**第四步，回到 Codex。** 采用这套独立工作区配置时，还需要把模型加进 Orca 的聊天菜单。确认[已安装 Skill](#安装-skill)、插件显示 **Running**、Kimi 卡片有模型，再发送下面这段。已有专用工作区的用户，直接用[补充模型的指令](#添加更多模型)。
 
 ```text
 请用 $orca-claude-router 把国内 Kimi Code 会员接入 Orca 的 Claude 聊天。
@@ -113,22 +161,38 @@ https://github.com/xiaopu-ai/orca-claude-router
 配置后保存脱敏快照，检查两边菜单。不要索取密钥或代发测试消息。
 ```
 
-**怎么检查？** 在 Orca 左侧点 `Kimi-Claude-Code`，新建 **Claude 聊天**。点输入框下方的模型名，搜索 `Kimi`。如果菜单左边有一列智能体图标，先点 Claude。回到原项目新建聊天，应该仍能选 Opus 或 Sonnet。
+### 把文件夹加入 Orca
+
+如果助手已经添加了项目，直接检查右图。需要手动添加时，按下面的顺序操作。
+
+1. 在左侧「工作区」标题右边，点**带加号的文件夹**（添加项目）。旁边还有一个单独的 `+`，注意看图标。
+2. 点 **浏览文件夹…**，选助手刚建好的 `文稿/Kimi-Claude-Code`。
+3. 在左侧点开 `Kimi-Claude-Code`。已经有这个项目就不用再添加。
+
+<img src="docs/images/workspace.png" width="720" alt="左图在添加项目菜单选浏览文件夹，右图在左侧选已添加的 Kimi-Claude-Code 工作区">
 
 <details>
-<summary>助手说需要我自己填「参数」或添加项目，点哪里？</summary>
+<summary>助手让我自己填「参数」，或者专用项目里依然搜不到 Kimi</summary>
 
-![进入 Orca 设置，选择智能体、Claude、参数。只粘贴助手生成的完整参数，不要填密钥](docs/images/menu-settings.png)
+在 Orca 同时按下 `Command` 和英文逗号 `,` 打开设置。① 左侧选 **智能体** → ② 在「已安装」里展开 **Claude**，确认打开方式是「聊天」→ ③ 找到 **参数**。
 
-1. 打开 **Orca → 设置 → 智能体 → Claude → 参数（Arguments）**。如果原来为空，粘贴助手给你的完整 `--settings` 参数。图中文字只是位置提示。
-2. 已有内容时先保留原文，让助手在本机合并并核对后再填。不要叠加两份 `--settings`，也不要在这里填密钥。
-3. 关闭设置，点左侧 **添加项目**，选助手刚建好的 `文稿/Kimi-Claude-Code` 文件夹。打开新 Claude 聊天，再检查模型菜单。
+![Orca 设置实拍，左图是智能体入口，右图是 Claude 的聊天模式和参数栏，原有参数已整栏遮住](docs/images/menu-settings.png)
+
+- 参数为空时，粘贴助手给你的完整 `--settings` 参数。
+- 已有内容时，先保留原文，让助手在本机合并再填。不要叠加两份 `--settings`，也不要在这里填密钥。
+- 关闭设置并新建 Claude 聊天，再检查菜单。细节见[工作区与菜单](references/native-chat.md)。
 
 </details>
 
 ## 日常切换
 
-配置好以后直接在 Orca 操作，**不用每次打开 Codex**。[回到顶部看选模型的图](#orca-claude-router)
+**以后直接在 Orca 操作，不用每次打开 Codex。** 在专用工作区里，① 点标签页旁的 `+` → ② 点 **Claude** 行最右侧的 `›` → ③ 点 **启动聊天**。如果已经打开了新的 Claude 聊天，可以直接选模型。
+
+![新标签页中展开 Claude，点右下角的启动聊天，旁边还有终端选项](docs/images/start-chat.png)
+
+发送前看两个位置。输入框左下方显示**当前项目**，右侧的按钮显示**当前模型**。点这个按钮，按[顶部两张实拍图](#orca-claude-router)搜索并选中目标。
+
+![输入框左下方确认 Kimi-Claude-Code 工作区，右侧确认当前模型 Kimi K3.2 Flash](docs/images/model-button.png)
 
 | 我想用 | 先点左侧工作区 | 再点 Claude 聊天框下方的模型名 |
 | --- | --- | --- |
@@ -138,20 +202,25 @@ https://github.com/xiaopu-ai/orca-claude-router
 
 **换服务商时请开新聊天**，避免把旧对话交给另一家。即使 Kimi 项目默认显示 Opus，也要手动选中 Kimi 再发送。
 
-**怎么知道消息真的发给了 Kimi？** 菜单打勾只表示已选中。以下测试会消耗额度，可以跳过。
+<details>
+<summary>怎么确认消息真的发给了 Kimi？</summary>
+
+菜单打勾只表示已选中。以下测试会消耗额度，可以跳过。
 
 1. 在刚配置的 `Kimi-Claude-Code` 工作区里新开空白聊天，确认项目没有私密内容，选中 Kimi 并发送「只回复 OK」。
-2. 打开插件的 **Logs**（日志），按时间找到这条请求。核对服务商、模型和成功状态，确认没有自动换到其他模型。
+2. 打开插件的 **Logs**（日志），按时间找到这条请求。核对服务商、模型和成功状态，确认没有自动换到其他模型。请勿公开日志详情。
+
+<img src="docs/images/logs.png" width="600" alt="插件顶部导航里的 Logs 入口，截图未包含任何请求记录">
+
+</details>
 
 ## 添加更多模型
 
 ### 已经有 Kimi，想再加一个型号
 
-![点 Kimi 卡片上的模型数量，保留旧勾选，再勾选新模型，点击右上角 Apply](docs/images/more-models.png)
+先按[选择模型的两张图](#选择模型)，在 **Providers → 模型数量** 里勾选新型号并点 **Apply**。这里不用重新填密钥。
 
-1. 在插件的 **Providers** 里点原来 Kimi 卡片上的 模型数量，如 **1 model** 或 **3 models**。还没有模型就点 **no models**。不用重新填密钥。
-2. 搜索并勾选新模型，保留原有勾选，点 **Apply**（应用）。看到 **will be removed** 时，先检查有没有误取消旧模型。
-3. **第一次接入**就回到[第四步](#让模型出现在聊天菜单)。如果工作区已经建好，把下面这段发给 Codex，然后在 Orca 新开聊天检查菜单。
+再把下面这段发给 Codex，把新选择同步到聊天菜单。完成后在原来的 Kimi 工作区[新建 Claude 聊天](#日常切换)，点模型名确认新型号已经出现。
 
 ```text
 请用 $orca-claude-router 读取 Kimi 更新后的模型清单。
@@ -161,7 +230,11 @@ https://github.com/xiaopu-ai/orca-claude-router
 
 ### 想第一次接入 DeepSeek 或小米 MiMo
 
-先到 [DeepSeek](https://api-docs.deepseek.com/zh-cn/) 或 [小米 MiMo](https://mimo.mi.com/docs/integration/claudecode) 申请自己的密钥，核对套餐和计费。回到 **Providers → Add provider → From preset**，搜索服务商，按[第三步](#添加-kimi)添加并选好模型。找不到对应套餐就查看[各家配置表](references/plugin.md)。
+先到 [DeepSeek](https://api-docs.deepseek.com/zh-cn/) 或 [小米 MiMo](https://mimo.mi.com/docs/integration/claudecode) 申请自己的密钥，核对套餐和计费。打开 **Providers → Add provider → From preset**。
+
+下图用 DeepSeek 的空白表单演示。① 搜索并选中服务商 → ② 自己填写对应的 **API key** → ③ 点 **Add**。再按[选择模型](#选择模型)勾选新服务商的型号。找不到对应套餐时查看[各家配置表](references/plugin.md)。
+
+<img src="docs/images/deepseek.png" width="600" alt="DeepSeek 新增页面实拍，标出服务商、已遮住的 API key 输入框和 Add 按钮">
 
 接着把下段发给 Codex。用 MiMo 时，把其中的 `DeepSeek` 都换成 `MiMo`。
 
@@ -178,6 +251,7 @@ https://github.com/xiaopu-ai/orca-claude-router
 
 | 遇到的情况 | 先做什么 |
 | --- | --- |
+| 搜 Kimi 只看到「需要安装」 | 先选菜单左侧橙色 Claude 图标，再找带「Kimi 专区」的模型。仍然没有就检查下一项。 |
 | 插件里有模型，聊天里搜不到 | 确认已完成[第四步](#让模型出现在聊天菜单)，在专用项目**新建** Claude 聊天，刷新模型菜单。不要为此打开全局开关。 |
 | 连不上，或者列表为空 | 看顶部是否为 **Running**，服务商是否 **Enabled**（已启用），有没有保存至少一个模型。 |
 | 测试显示 reachable，发消息却报 401 或 403 | 这只表示地址可达。暂停重试，从 **Logs** 判断哪一端拒绝了请求，再核对密钥、地区、套餐和访问权限。 |
@@ -232,4 +306,4 @@ python3 -I -B scripts/router.py --help
 
 [Skill 入口](SKILL.md) · [插件与套餐](references/plugin.md) · [工作区与菜单](references/native-chat.md) · [备份与恢复](references/maintenance.md) · [MIT 许可](LICENSE)
 
-本项目为独立社区作品。MIT 许可适用于本仓库原创代码与说明。Orca、Claude Code、插件及各模型服务遵循各自的许可和使用条款。
+本项目为独立社区作品。MIT 许可适用于本仓库原创代码与说明。截图中的第三方界面与标识归各自权利人所有。Orca、Claude Code、插件及各模型服务遵循各自的许可和使用条款。
