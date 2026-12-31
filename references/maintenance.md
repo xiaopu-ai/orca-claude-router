@@ -1,5 +1,9 @@
 # 检查、备份和恢复
 
+## 自动接入的记录
+
+`scripts/setup.py --apply` 把每轮记录保存在 `~/Library/Application Support/orca-claude-router/runs/<run>/`。通过同一轮的 `--run` 续办时，脚本会核对原有菜单条目、标签和其他启动参数的摘要。若误删了旧选项，先在本机找回原始设置。摘要不能还原私人标签。尚未选择服务商时的快照在 `host/before`，选定服务商后的 `before` 和 `after` 可按下文复查。单独运行手动步骤时继续使用以下位置即可。
+
 ## 先备份
 
 操作代理在 Skill 根目录设置本轮参数。备份放在工作区与仓库之外，每轮用新的私有目录。每个目录只允许创建一次 before 和 after。

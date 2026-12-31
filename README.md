@@ -1,12 +1,37 @@
 # Orca Claude Router
 
-在 **Orca 的 Claude Code 聊天框**里点选 Kimi，在原来的项目里继续用 Opus 或 Sonnet。这份中文 Skill 能帮你把两边分开配置。教程以 Mac 和国内 Kimi Code 会员为例，无需自己敲命令。
+在 Mac 的 **Orca 原生 Claude 聊天**里切换不同厂商的模型，原项目继续用 Opus 或 Sonnet。支持提供正式密钥的编程订阅、按量 API 和自定义兼容接口。
 
-[第一次安装](#安装-skill) · [填了 Key 却找不到 Kimi](#让模型出现在聊天菜单) · [日常切换](#日常切换) · [添加更多模型](#添加更多模型) · [常见问题](#常见问题)
+## 直接发给 Codex 或 Claude Code
+
+复制下面这一行，发给本机的 Codex 或 Claude Code。已有 Orca 和可用的 Claude 聊天即可开始，无需自己敲命令。
+
+```text
+https://github.com/xiaopu-ai/orca-claude-router 帮我安装并接入，保留官方 Claude。
+```
+
+**知道套餐就顺手写在消息里。** 只发链接时，客户端可能先问你是否要安装。套餐或地区不明确时，助手会先核对，避免用错计费方式。
+
+| 你手上有 | 在消息后面加一句 |
+| --- | --- |
+| 编程订阅 | 「我用小米 MiMo 的 Token Plan」或「我用国内 Kimi Code 会员」 |
+| 按量 API | 「我用 DeepSeek 开放平台的 API Key」 |
+| 其他兼容服务 | 「我用某某平台，按它的官方接入文档配置」 |
+| 插件里已经配置的服务商 | 「复用我在插件里保存的那个套餐」 |
+
+1. **助手准备环境。** 安装 Skill，检查和备份设置，安装或复用 LLM Router。首次安装社区插件时，核对发布者和完整访问权限，确认信任后再批准。
+2. **你填密钥。** 助手在插件里选好对应服务商。你只在 Orca 的 **API key** 栏粘贴密钥，点 **Add** 或 **Save**。如果对话暂停，回一句「已填好」。已有匹配的密钥条目时可跳过。
+3. **助手继续接入。** 读取已选模型，创建并登记独立工作区，把模型加入聊天菜单，检查官方选项与新配置。日常只需先选工作区、再选模型。
+
+自动操作需要本机文件权限、Python 3.9+、可用的 Orca 和电脑控制能力。没有界面操作能力时，助手会给出剩余点击位置或需粘贴的菜单参数。订阅必须允许外部客户端使用，不能直接拿网页登录或普通会员身份替代 API Key。
+
+**给安装助手**　用户要求接入时，读取 [安装入口](INSTALL.md) 和 [SKILL.md](SKILL.md)，在当前会话继续完成配置。遇到密钥输入或权限审批时交给用户处理。
+
+[手动图解](#安装-skill) · [填了 Key 却找不到 Kimi](#让模型出现在聊天菜单) · [日常切换](#日常切换) · [添加更多模型](#添加更多模型) · [常见问题](#常见问题)
 
 ![左图点聊天框下方的模型名并搜索，右图在带 Claude 图标的三行中选择 Kimi](docs/images/switch-model.png)
 
-**配置好以后这样切换**　进入 Kimi 工作区，① 点聊天框下方的模型名 → ② 搜索 `Kimi` → ③ 选带橙色 Claude 图标的模型。右图第一行的「Kimi · 需要安装」是独立智能体，接入 Claude 聊天时可以跳过。
+**配置好以后这样切换**　以 Kimi 为例，进入对应工作区，① 点聊天框下方的模型名 → ② 搜索 `Kimi` → ③ 选带橙色 Claude 图标的模型。右图第一行的「Kimi · 需要安装」是独立智能体，接入 Claude 聊天时可以跳过。
 
 *以下均为 Mac 上的 Orca 实机截图。红框标出操作位置，深色块遮住个人信息和配置。界面和可选模型会随版本、地区和套餐变化。*
 
@@ -16,6 +41,8 @@
 > 本方案按项目分开请求，Mac 上的登录信息、工具权限和历史仍可能共享。Anthropic [不支持通过网关把 Claude Code 请求转给非 Claude 模型](https://code.claude.com/docs/en/gateways)，无法保证兼容性或账号安全。请只使用获授权且符合服务条款的密钥，并确认项目内容可以交给所选服务商。
 
 ## 安装 Skill
+
+**下面是分步图解。** 自动流程已经完成的部分无需重做。截图以国内 Kimi Code 会员为例，使用其他服务商时换成自己的套餐和工作区名称。
 
 **第一步，把 Skill 装到本机的 Codex。** 先确认 [Orca](https://orca.dev/) 能打开 Claude 聊天。已经在用 [Codex](https://openai.com/codex/) 桌面应用的话，直接复制下面的指令发给它。只用 Claude Code 可以展开本节末尾的说明。
 
@@ -95,7 +122,7 @@ https://github.com/xiaopu-ai/orca-claude-router
 
 ## 添加 Kimi
 
-**第三步，在插件里填密钥。** API Key 是允许软件使用你账号额度的一串密钥。先看它是从哪里申请的，选对套餐再填。
+**第三步，在插件里填密钥。** 如果你使用其他厂商，请看[接入其他订阅或 API](#想第一次接入-deepseek-或小米-mimo)。 API Key 是允许软件使用你账号额度的一串密钥。先看它是从哪里申请的，选对套餐再填。
 
 | 你准备使用的额度 | 去哪里拿密钥 | 在插件里搜什么 |
 | --- | --- | --- |
@@ -230,7 +257,7 @@ https://github.com/xiaopu-ai/orca-claude-router
 
 ### 想第一次接入 DeepSeek 或小米 MiMo
 
-先到 [DeepSeek](https://api-docs.deepseek.com/zh-cn/) 或 [小米 MiMo](https://mimo.mi.com/docs/integration/claudecode) 申请自己的密钥，核对套餐和计费。打开 **Providers → Add provider → From preset**。
+可以直接让助手「再接入一家，使用单独的工作区，保留原有模型」。手动添加时，先到 [DeepSeek](https://api-docs.deepseek.com/zh-cn/)、[小米 MiMo](https://mimo.mi.com/docs/integration/claudecode) 或你选择的服务商申请密钥，核对套餐、地区和计费。打开 **Providers → Add provider → From preset**。
 
 下图用 DeepSeek 的空白表单演示。① 搜索并选中服务商 → ② 自己填写对应的 **API key** → ③ 点 **Add**。再按[选择模型](#选择模型)勾选新服务商的型号。找不到对应套餐时查看[各家配置表](references/plugin.md)。
 
@@ -285,10 +312,15 @@ https://github.com/xiaopu-ai/orca-claude-router
 
 在 macOS、Orca 1.4.327、LLM Router 1.4.3、Claude Code 2.1.358 下核对过 Kimi Code 国内预设的清单和菜单。其余服务商未逐一实测真实调用。界面可能随版本变化。
 
+自动流程已用模拟宿主覆盖首次审批、暂停续办、编程订阅、自定义 API 和重复执行。尚未在每家服务商或全新 Mac 上逐一验证，检查通过也不能证明密钥有额度。
+
 脚本依赖 Python 3.9+ 标准库。构建双击检查工具另需 macOS 12+、Swift 和 Xcode 命令行工具。图形界面由具备电脑控制能力的助手或用户操作。脚本不直接写 Orca 数据库或全局 Claude 配置，不自动登录或发起付费推理。
 
 | 组件 | 用途 |
 | --- | --- |
+| `scripts/install.py` | 只复制所需的 Skill 文件，保留同名旧目录。 |
+| `scripts/setup.py` | 默认只读预览。授权后用 `--apply` 接续宿主、插件、专用项目、模型和菜单检查。 |
+| `scripts/orca_host.py` | 使用 [Orca CLI](https://orca.dev/docs/cli/reference) 操作本机插件和登记普通文件夹。 |
 | `catalog` | 在本机 `127.0.0.1` 查询模型清单，默认端口 18080。 |
 | `prepare` | 默认预览，显式传入 `--apply` 才创建项目文件，拒绝覆盖不同的已有配置。 |
 | `backup` | 在仓库外保存筛选过的配置和重建模板。 |

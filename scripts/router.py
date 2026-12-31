@@ -81,7 +81,8 @@ def catalog(port, provider=None):
         if not isinstance(body, dict) or not isinstance(body.get("data"), list):
             raise ValueError
         return sorted({x["id"] for x in body["data"] if isinstance(x, dict)
-                       and accepted(x.get("id"), provider)})
+                       and accepted(x.get("id"), provider)
+                       and ("owned_by" not in x or x["owned_by"] == x["id"].split("/", 1)[0])})
     except (ValueError, OSError, http.client.HTTPException, RecursionError):
         raise Refuse("无法读取本机模型清单。确认 LLM Router 显示 Running，端口和响应格式正确。") from None
     finally:
@@ -278,10 +279,14 @@ def custom_auth(cfg):
 
 
 def route_off(cfg):
-    route = profile(cfg)
-    return (route.get("enabled") is False and route.get("scope") == "router-only"
-            and all(t.get("enabled") is False for t in cfg.get("agentProfiles", [])
-                    if t.get("agent") == "claude-agent-teams"))
+    # Orca normalizes namespaced agent IDs and treats these spellings as aliases.
+    rows = [(re.split(r"[:/]", str(t.get("agent", "")).lower())[-1], t)
+            for t in cfg.get("agentProfiles", [])]
+    main = [t for name, t in rows if name in ("claude", "claude-code", "claude-design")]
+    teams = [t for name, t in rows if name == "claude-agent-teams"]
+    return (len(main) == 1 and main[0].get("scope") == "router-only"
+            and all(t.get("enabled") is False and t.get("scope") != "system-default"
+                    for t in main + teams))
 
 
 def model_override(args, body):
